@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio Links</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.3) 0%, transparent 50%);
+            animation: backgroundShift 10s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes backgroundShift {
+            0%, 100% { transform: translateX(0%) translateY(0%); }
+            50% { transform: translateX(-10px) translateY(-10px); }
+        }
+
+        /* Header Banner - LinkedIn Style */
+        .banner {
+            position: relative;
+            height: 300px;
+            background: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=400&q=80') center/cover;
+            border-radius: 20px 20px 0 0;
+            margin-bottom: 0;
+            overflow: hidden;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.7) 0%, rgba(118, 75, 162, 0.7) 100%);
+            z-index: 1;
+        }
+
+        .banner-edit-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255,255,255,0.9);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .banner-edit-btn:hover {
+            background: white;
+            transform: scale(1.1);
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .profile-section {
+            position: relative;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 80px 20px 30px;
+            text-align: center;
+            margin-top: -60px;
+            border-radius: 0 0 20px 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-top: none;
+        }
+
+        .profile-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .profile-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
+            background-size: 300% 300%;
+            animation: profileGlow 3s ease-in-out infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: white;
+            border: 4px solid white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .profile-image:hover {
+            transform: scale(1.05);
+        }
+
+        .profile-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .profile-edit-btn {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(255,255,255,0.9);
+            border: none;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-edit-btn:hover {
+            background: white;
+            transform: scale(1.1);
+        }
+
+        @keyframes profileGlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .profile-info h1 {
+            color: white;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .profile-info h1:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .profile-title {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .profile-title:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .profile-bio {
+            color: rgba(255,255,255,0.8);
+            font-size: 1.1em;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+            cursor: pointer;
+            padding: 10px 15px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .profile-bio:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .profile-edit-panel {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-edit-panel.active {
+            display: flex;
+        }
+
+        .edit-modal {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+            color: #333;
+        }
+
+        .edit-modal h2 {
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .edit-form-group {
+            margin-bottom: 20px;
+        }
+
+        .edit-form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .edit-form-group input,
+        .edit-form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s ease;
+        }
+
+        .edit-form-group input:focus,
+        .edit-form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .edit-form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .edit-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 25px;
+        }
+
+        .btn-save {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-cancel {
+            background: linear-gradient(45deg, #6c757d, #5a6268);
+            color: white;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Section Styles */
+        .section {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(255,255,255,0.2);
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .section h2 {
+            color: white;
+            font-size: 2em;
+            margin-bottom: 20px;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        /* Grid Layout */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            justify-items: center;
+        }
+
+        /* Animated Button */
+        .animated-button {
+            position: relative;
+            width: 220px;
+            height: 80px;
+            border-radius: 15px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border: 2px solid transparent;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1em;
+            animation: buttonAppear 0.6s ease-out;
+        }
+
+        @keyframes buttonAppear {
+            from { 
+                transform: scale(0.1) rotate(180deg); 
+                opacity: 0; 
+            }
+            to { 
+                transform: scale(1) rotate(0deg); 
+                opacity: 1; 
+            }
+        }
+
+        .animated-button::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #feca57, #ff9ff3, #54a0ff);
+            background-size: 300% 300%;
+            border-radius: 17px;
+            z-index: -1;
+            animation: rainbow 3s ease-in-out infinite;
+        }
+
+        @keyframes rainbow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .animated-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+
+        .button-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .favicon {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            background: rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .button-text {
+            flex: 1;
+            text-align: left;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Admin Interface */
+        .admin-panel {
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .admin-toggle {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 0 auto 20px;
+        }
+
+        .admin-toggle:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .admin-form {
+            display: none;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .admin-form.active {
+            display: grid;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            color: white;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select {
+            padding: 10px;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 8px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            font-size: 1em;
+        }
+
+        .form-group input::placeholder {
+            color: rgba(255,255,255,0.6);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            grid-column: 1 / -1;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #4ecdc4, #45b7d1);
+            color: white;
+        }
+
+        .btn-danger {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a52);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Management List */
+        .management-list {
+            display: none;
+            max-height: 200px;
+            overflow-y: auto;
+            background: rgba(0,0,0,0.2);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .management-list.active {
+            display: block;
+        }
+
+        .management-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .management-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .item-info {
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .item-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .item-url {
+            font-size: 0.9em;
+            color: rgba(255,255,255,0.7);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .item-actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        .btn-small {
+            padding: 5px 10px;
+            font-size: 0.8em;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .banner h1 {
+                font-size: 2em;
+            }
+            
+            .banner p {
+                font-size: 1em;
+            }
+            
+            .profile-image {
+                width: 100px;
+                height: 100px;
+                font-size: 32px;
+            }
+            
+            .animated-button {
+                width: 280px;
+                height: 70px;
+            }
+            
+            .admin-form {
+                grid-template-columns: 1fr;
+            }
+            
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            color: rgba(255,255,255,0.7);
+            padding: 40px 20px;
+            font-size: 1.1em;
+        }
+
+        .empty-state .icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Banner with LinkedIn Style -->
+    <div class="banner" id="cover-banner">
+        <button class="banner-edit-btn" onclick="openProfileEdit()" title="Edit Profile">
+            ✏️
+        </button>
+    </div>
+
+    <!-- Profile Section -->
+    <div class="profile-section">
+        <div class="profile-container">
+            <div class="profile-image" id="profile-image" onclick="openProfileEdit()">
+                <span id="profile-placeholder">👤</span>
+            </div>
+            <button class="profile-edit-btn" onclick="openProfileEdit()" title="Edit Profile">
+                ✏️
+            </button>
+        </div>
+        <div class="profile-info">
+            <h1 id="profile-name" onclick="openProfileEdit()">Your Name</h1>
+            <div class="profile-title" id="profile-title" onclick="openProfileEdit()">Your Professional Title</div>
+            <div class="profile-bio" id="profile-bio" onclick="openProfileEdit()">Add a brief bio about yourself. Click to edit this section and tell visitors about your background, skills, and interests.</div>
+        </div>
+    </div>
+
+    <!-- Profile Edit Modal -->
+    <div class="profile-edit-panel" id="profile-edit-panel">
+        <div class="edit-modal">
+            <h2>Edit Profile</h2>
+            <form id="profile-edit-form">
+                <div class="edit-form-group">
+                    <label for="edit-name">Full Name</label>
+                    <input type="text" id="edit-name" placeholder="Enter your full name">
+                </div>
+                <div class="edit-form-group">
+                    <label for="edit-title">Professional Title</label>
+                    <input type="text" id="edit-title" placeholder="e.g., Software Developer, Designer">
+                </div>
+                <div class="edit-form-group">
+                    <label for="edit-bio">Bio</label>
+                    <textarea id="edit-bio" placeholder="Tell visitors about yourself..."></textarea>
+                </div>
+                <div class="edit-form-group">
+                    <label for="edit-profile-image">Profile Image URL</label>
+                    <input type="url" id="edit-profile-image" placeholder="https://example.com/profile-image.jpg">
+                </div>
+                <div class="edit-form-group">
+                    <label for="edit-cover-image">Cover Image URL</label>
+                    <input type="url" id="edit-cover-image" placeholder="https://example.com/cover-image.jpg">
+                </div>
+                <div class="edit-actions">
+                    <button type="button" class="btn btn-save" onclick="saveProfile()">Save Changes</button>
+                    <button type="button" class="btn btn-cancel" onclick="closeProfileEdit()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Website Links Section -->
+        <div class="section">
+            <h2>🔗 Website Links</h2>
+            
+            <!-- Admin Panel for Website Links -->
+            <div class="admin-panel">
+                <button class="admin-toggle" onclick="toggleAdmin('websites')">
+                    ⚙️ Manage Website Links
+                </button>
+                
+                <div id="websites-admin" class="admin-form">
+                    <div class="form-group">
+                        <label for="website-name">Website Name</label>
+                        <input type="text" id="website-name" placeholder="Enter website name">
+                    </div>
+                    <div class="form-group">
+                        <label for="website-url">Website URL</label>
+                        <input type="url" id="website-url" placeholder="https://example.com">
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn btn-primary" onclick="addWebsite()">Add Website</button>
+                        <button class="btn btn-danger" onclick="clearWebsites()">Clear All</button>
+                    </div>
+                </div>
+                
+                <div id="websites-list" class="management-list"></div>
+            </div>
+
+            <!-- Website Links Grid -->
+            <div id="websites-grid" class="grid">
+                <div class="empty-state">
+                    <div class="icon">🌐</div>
+                    <p>No website links added yet.<br>Use the admin panel above to add your first link!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Resumes Section -->
+        <div class="section">
+            <h2>📄 Resumes</h2>
+            
+            <!-- Admin Panel for Resumes -->
+            <div class="admin-panel">
+                <button class="admin-toggle" onclick="toggleAdmin('resumes')">
+                    ⚙️ Manage Resumes
+                </button>
+                
+                <div id="resumes-admin" class="admin-form">
+                    <div class="form-group">
+                        <label for="resume-name">Resume Name</label>
+                        <input type="text" id="resume-name" placeholder="Enter resume name">
+                    </div>
+                    <div class="form-group">
+                        <label for="resume-url">Resume URL/File</label>
+                        <input type="url" id="resume-url" placeholder="https://example.com/resume.pdf">
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn btn-primary" onclick="addResume()">Add Resume</button>
+                        <button class="btn btn-danger" onclick="clearResumes()">Clear All</button>
+                    </div>
+                </div>
+                
+                <div id="resumes-list" class="management-list"></div>
+            </div>
+
+            <!-- Resumes Grid -->
+            <div id="resumes-grid" class="grid">
+                <div class="empty-state">
+                    <div class="icon">📋</div>
+                    <p>No resumes added yet.<br>Use the admin panel above to add your first resume!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Profile data
+        let profileData = {
+            name: 'Your Name',
+            title: 'Your Professional Title',
+            bio: 'Add a brief bio about yourself. Click to edit this section and tell visitors about your background, skills, and interests.',
+            profileImage: '',
+            coverImage: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=400&q=80'
+        };
+
+        // Data storage (using arrays to simulate database)
+        let websites = [];
+        let resumes = [];
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            loadData();
+            loadProfile();
+            renderWebsites();
+            renderResumes();
+        });
+
+        // Profile management functions
+        function openProfileEdit() {
+            document.getElementById('edit-name').value = profileData.name;
+            document.getElementById('edit-title').value = profileData.title;
+            document.getElementById('edit-bio').value = profileData.bio;
+            document.getElementById('edit-profile-image').value = profileData.profileImage;
+            document.getElementById('edit-cover-image').value = profileData.coverImage;
+            
+            document.getElementById('profile-edit-panel').classList.add('active');
+        }
+
+        function closeProfileEdit() {
+            document.getElementById('profile-edit-panel').classList.remove('active');
+        }
+
+        function saveProfile() {
+            profileData.name = document.getElementById('edit-name').value.trim() || 'Your Name';
+            profileData.title = document.getElementById('edit-title').value.trim() || 'Your Professional Title';
+            profileData.bio = document.getElementById('edit-bio').value.trim() || 'Add a brief bio about yourself.';
+            profileData.profileImage = document.getElementById('edit-profile-image').value.trim();
+            profileData.coverImage = document.getElementById('edit-cover-image').value.trim() || 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=400&q=80';
+            
+            updateProfileDisplay();
+            saveData();
+            closeProfileEdit();
+        }
+
+        function updateProfileDisplay() {
+            // Update name
+            document.getElementById('profile-name').textContent = profileData.name;
+            
+            // Update title
+            document.getElementById('profile-title').textContent = profileData.title;
+            
+            // Update bio
+            document.getElementById('profile-bio').textContent = profileData.bio;
+            
+            // Update profile image
+            const profileImageEl = document.getElementById('profile-image');
+            const profilePlaceholder = document.getElementById('profile-placeholder');
+            
+            if (profileData.profileImage) {
+                profileImageEl.style.backgroundImage = 'none';
+                profileImageEl.innerHTML = `<img src="${profileData.profileImage}" alt="Profile" onerror="this.style.display='none'; document.getElementById('profile-placeholder').style.display='block';">`;
+                profilePlaceholder.style.display = 'none';
+            } else {
+                profileImageEl.style.backgroundImage = 'linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4)';
+                profileImageEl.innerHTML = '<span id="profile-placeholder">👤</span>';
+            }
+            
+            // Update cover image
+            const coverBanner = document.getElementById('cover-banner');
+            coverBanner.style.backgroundImage = `url('${profileData.coverImage}')`;
+        }
+
+        function loadProfile() {
+            updateProfileDisplay();
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('profile-edit-panel').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeProfileEdit();
+            }
+        });
+
+        // Handle escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeProfileEdit();
+            }
+        });
+
+        // Toggle admin panel visibility
+        function toggleAdmin(type) {
+            const adminPanel = document.getElementById(`${type}-admin`);
+            const managementList = document.getElementById(`${type}-list`);
+            
+            adminPanel.classList.toggle('active');
+            managementList.classList.toggle('active');
+            
+            if (managementList.classList.contains('active')) {
+                if (type === 'websites') {
+                    renderWebsitesList();
+                } else {
+                    renderResumesList();
+                }
+            }
+        }
+
+        // Website management functions
+        function addWebsite() {
+            const name = document.getElementById('website-name').value.trim();
+            const url = document.getElementById('website-url').value.trim();
+            
+            if (!name || !url) {
+                alert('Please fill in both name and URL fields');
+                return;
+            }
+            
+            if (!isValidURL(url)) {
+                alert('Please enter a valid URL');
+                return;
+            }
+            
+            const website = {
+                id: Date.now(),
+                name: name,
+                url: url,
+                favicon: getFaviconUrl(url)
+            };
+            
+            websites.push(website);
+            saveData();
+            renderWebsites();
+            renderWebsitesList();
+            
+            // Clear form
+            document.getElementById('website-name').value = '';
+            document.getElementById('website-url').value = '';
+        }
+
+        function removeWebsite(id) {
+            websites = websites.filter(website => website.id !== id);
+            saveData();
+            renderWebsites();
+            renderWebsitesList();
+        }
+
+        function clearWebsites() {
+            if (confirm('Are you sure you want to remove all websites?')) {
+                websites = [];
+                saveData();
+                renderWebsites();
+                renderWebsitesList();
+            }
+        }
+
+        // Resume management functions
+        function addResume() {
+            const name = document.getElementById('resume-name').value.trim();
+            const url = document.getElementById('resume-url').value.trim();
+            
+            if (!name || !url) {
+                alert('Please fill in both name and URL fields');
+                return;
+            }
+            
+            if (!isValidURL(url)) {
+                alert('Please enter a valid URL');
+                return;
+            }
+            
+            const resume = {
+                id: Date.now(),
+                name: name,
+                url: url
+            };
+            
+            resumes.push(resume);
+            saveData();
+            renderResumes();
+            renderResumesList();
+            
+            // Clear form
+            document.getElementById('resume-name').value = '';
+            document.getElementById('resume-url').value = '';
+        }
+
+        function removeResume(id) {
+            resumes = resumes.filter(resume => resume.id !== id);
+            saveData();
+            renderResumes();
+            renderResumesList();
+        }
+
+        function clearResumes() {
+            if (confirm('Are you sure you want to remove all resumes?')) {
+                resumes = [];
+                saveData();
+                renderResumes();
+                renderResumesList();
+            }
+        }
+
+        // Rendering functions
+        function renderWebsites() {
+            const grid = document.getElementById('websites-grid');
+            
+            if (websites.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        <div class="icon">🌐</div>
+                        <p>No website links added yet.<br>Use the admin panel above to add your first link!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            grid.innerHTML = websites.map(website => `
+                <a href="${website.url}" target="_blank" class="animated-button">
+                    <div class="button-content">
+                        <div class="favicon">
+                            <img src="${website.favicon}" alt="favicon" width="24" height="24" 
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                                 style="border-radius: 4px;">
+                            <span style="display: none;">🌐</span>
+                        </div>
+                        <div class="button-text">${website.name}</div>
+                    </div>
+                </a>
+            `).join('');
+        }
+
+        function renderResumes() {
+            const grid = document.getElementById('resumes-grid');
+            
+            if (resumes.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        <div class="icon">📋</div>
+                        <p>No resumes added yet.<br>Use the admin panel above to add your first resume!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            grid.innerHTML = resumes.map(resume => `
+                <a href="${resume.url}" target="_blank" class="animated-button">
+                    <div class="button-content">
+                        <div class="favicon">📄</div>
+                        <div class="button-text">${resume.name}</div>
+                    </div>
+                </a>
+            `).join('');
+        }
+
+        function renderWebsitesList() {
+            const list = document.getElementById('websites-list');
+            
+            if (websites.length === 0) {
+                list.innerHTML = '<p style="color: rgba(255,255,255,0.7); text-align: center;">No websites added yet</p>';
+                return;
+            }
+            
+            list.innerHTML = websites.map(website => `
+                <div class="management-item">
+                    <div class="item-info">
+                        <div class="item-name">${website.name}</div>
+                        <div class="item-url">${website.url}</div>
+                    </div>
+                    <div class="item-actions">
+                        <button class="btn btn-danger btn-small" onclick="removeWebsite(${website.id})">Remove</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderResumesList() {
+            const list = document.getElementById('resumes-list');
+            
+            if (resumes.length === 0) {
+                list.innerHTML = '<p style="color: rgba(255,255,255,0.7); text-align: center;">No resumes added yet</p>';
+                return;
+            }
+            
+            list.innerHTML = resumes.map(resume => `
+                <div class="management-item">
+                    <div class="item-info">
+                        <div class="item-name">${resume.name}</div>
+                        <div class="item-url">${resume.url}</div>
+                    </div>
+                    <div class="item-actions">
+                        <button class="btn btn-danger btn-small" onclick="removeResume(${resume.id})">Remove</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Utility functions
+        function isValidURL(string) {
+            try {
+                new URL(string);
+                return true;
+            } catch (_) {
+                return false;
+            }
+        }
+
+        function getFaviconUrl(url) {
+            try {
+                const domain = new URL(url).hostname;
+                return `https://www.google.com/s2/favicons?domain=${domain}&sz=32`;
+            } catch (_) {
+                return 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" fill="%23667eea"/><text x="16" y="20" font-family="Arial" font-size="16" fill="white" text-anchor="middle">🌐</text></svg>';
+            }
+        }
+
+        // Data persistence (using memory storage as requested)
+        function saveData() {
+            // In a real application, this would save to a database
+            // For now, data persists only during the session
+            console.log('Data saved to memory:', { websites, resumes, profileData });
+        }
+
+        function loadData() {
+            // In a real application, this would load from a database
+            // For now, we start with empty arrays
+            console.log('Data loaded from memory');
+        }
+
+        // Add some sample data for demonstration
+        function addSampleData() {
+            websites = [
+                {
+                    id: 1,
+                    name: 'GitHub',
+                    url: 'https://github.com',
+                    favicon: getFaviconUrl('https://github.com')
+                },
+                {
+                    id: 2,
+                    name: 'LinkedIn',
+                    url: 'https://linkedin.com',
+                    favicon: getFaviconUrl('https://linkedin.com')
+                }
+            ];
+            
+            resumes = [
+                {
+                    id: 1,
+                    name: 'Technical Resume',
+                    url: 'https://example.com/tech-resume.pdf'
+                },
+                {
+                    id: 2,
+                    name: 'Creative Resume',
+                    url: 'https://example.com/creative-resume.pdf'
+                }
+            ];
+            
+            saveData();
+            renderWebsites();
+            renderResumes();
+        }
+
+        // Uncomment the line below to add sample data for testing
+        // addSampleData();
+    </script>
+</body>
+</html>

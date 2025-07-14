@@ -1,0 +1,12 @@
+{
+  "name": "single-page-website",
+  "version": "1.0.0",
+  "description": "A single-page website with an admin interface",
+  "main": "index.html",
+  "scripts": {
+    "start": "live-server"
+  },
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}
